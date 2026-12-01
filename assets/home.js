@@ -1,9 +1,8 @@
 (() => {
   "use strict";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const button = document.getElementById("motion-control");
   const ART = document.getElementById("title-art");
-  let paused = false, frame = 0, last = 0, elapsed = 0, timeBase = 0;
+  let frame = 0, last = 0, elapsed = 0, timeBase = 0;
   const glyphs = {
     K:["1100011","1100110","1101100","1111000","1101100","1100110","1100011"],
     H:["1100011","1100011","1100011","1111111","1100011","1100011","1100011"],
@@ -29,7 +28,6 @@
   const signs = "·:;+*ox$#%@";
   const ctx = ART?.getContext("2d");
   let artW=0, artH=0, dpr=1;
-  const frozen = () => paused || motion.matches;
   function hash(x,y,k) {
     let n=Math.imul(x+389,374761393)^Math.imul(y+17,668265263)^Math.imul(k+20,69069);
     n=Math.imul(n^(n>>>13),1274126177);
@@ -84,30 +82,23 @@
     if(artW && artH) document.body.classList.add("has-title");
   }
   function draw(now) {
-    if (frozen() || document.hidden) return;
+    if (motion.matches || document.hidden) return;
     if (now-last>64) { last=now; elapsed=(now-timeBase)/1000; paint(elapsed); }
     frame=requestAnimationFrame(draw);
   }
   function state() {
     cancelAnimationFrame(frame);
-    const reduced=motion.matches;
-    if (button) {
-      button.setAttribute("aria-disabled", String(reduced));
-      button.textContent=reduced ? "Background animation off (reduced motion)" : paused ? "Resume background animation" : "Pause background animation";
-      button.hidden=false;
-    }
-    if(ctx && !reduced && !paused && !document.hidden) {
+    if(ctx && !motion.matches && !document.hidden) {
       timeBase=performance.now()-elapsed*1000;
       frame=requestAnimationFrame(draw);
     } else paint(elapsed);
-    window.dispatchEvent(new CustomEvent("portfolio-motion",{detail:{paused:paused || document.hidden}}));
+    window.dispatchEvent(new CustomEvent("portfolio-motion",{detail:{paused:document.hidden}}));
   }
   if(ctx && typeof ResizeObserver!=="undefined"){
     const ro=new ResizeObserver(resize);ro.observe(ART);
     resize();
     document.fonts.ready.then(()=>paint(elapsed));
   }
-  button?.addEventListener("click",()=>{if(!motion.matches){paused=!paused;state();}});
   motion.addEventListener("change",state);
   document.addEventListener("visibilitychange",state);
   state();
@@ -124,7 +115,7 @@
       entry.loading="eager";
       const show = () => {
         if (ticket!==generation || !entry.naturalWidth) return;
-        if (autoplay && (!pointer || frozen() || document.hidden)) {
+        if (autoplay && (!pointer || motion.matches || document.hidden)) {
           expected=current;
           return;
         }
@@ -142,7 +133,7 @@
     };
     const resetTimer=()=> {
       clearInterval(timer);
-      if (!frozen() && !document.hidden && pointer && !manualSelection) {
+      if (!motion.matches && !document.hidden && pointer && !manualSelection) {
         timer=setInterval(()=>set(current+1,false,true),1620);
       }
     };
@@ -155,7 +146,7 @@
     tile.addEventListener("pointerleave",()=>{
       pointer=false;
       resetTimer();
-      if (!frozen() && !manualSelection) set(0);
+      if (!motion.matches && !manualSelection) set(0);
     });
     tile.addEventListener("keydown",event=> {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

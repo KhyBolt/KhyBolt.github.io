@@ -41,13 +41,6 @@ button{color:inherit;font:inherit}
 .frame-step{position:absolute;right:6px;bottom:48px;min-width:51px;min-height:44px;border:1px solid #83aeab;background:#102326f5;font-size:.63rem;color:#e4fdf8;cursor:pointer;padding:0 8px;opacity:0;pointer-events:none}
 .project-tile:hover .frame-step,.project-tile:focus-within .frame-step{opacity:1;pointer-events:auto}
 .frame-step:hover{background:#264343}
-.motion-control{width:44px;height:44px;display:grid;place-items:center;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));z-index:3;background:#0a191bdf;border:1px solid #668989;cursor:pointer}
-.motion-control:hover{background:#153437;border-color:#a7e2d6}
-.motion-control:disabled{cursor:default;opacity:.7}
-#motion-icon{display:block;width:17px;height:17px;position:relative}
-#motion-icon::after{content:"";position:absolute;inset:2px 4px;border-inline:2px solid currentColor}
-.motion-control[data-paused="true"] #motion-icon::after{inset:1px 2px 1px 5px;border:0;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor}
-.motion-control[data-reduced="true"] #motion-icon::after{inset:8px 3px auto;height:2px;border:0;background:currentColor}
 @media (max-width:880px){.shell{width:calc(100% - 52px);padding-top:clamp(32px,7vw,64px)}.project-grid{gap:14px}.tile-title{letter-spacing:-.025em}}
 @media (max-width:620px){
   .shell{width:calc(100% - 34px);max-width:489px;padding-top:37px;padding-bottom:80px}
@@ -57,7 +50,6 @@ button{color:inherit;font:inherit}
   .tile-title{font-size:.77rem;min-height:43px;padding-top:9px}
   .tile-frame{aspect-ratio:1.68}
   .frame-step{opacity:1;pointer-events:auto}
-  .motion-control{right:9px;bottom:max(8px,env(safe-area-inset-bottom))}
 }
 @media (hover:none),(pointer:coarse){.frame-step{opacity:1;pointer-events:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

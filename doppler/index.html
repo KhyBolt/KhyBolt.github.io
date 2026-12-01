@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d0f11">
-  <meta name="description" content="Aircraft geolocation from the pitch of passing aircraft, with a real-audio example from Livermore.">
+  <meta name="description" content="A Python tool that estimates where audio or video was recorded using the sound of two flyovers and historical flight tracks.">
   <title>Aircraft Geolocation with Audio | Khy Bolt</title>
   <link rel="canonical" href="https://khybolt.github.io/doppler/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
@@ -38,17 +38,17 @@
   <main class="shell">
     <div class="doppler-intro">
       <h1>Aircraft Geolocation with Audio</h1>
-      <p>I built a Python tool that uses the changing pitch of two flyovers and historical flight tracks to estimate where a recording was made.</p>
+      <p>Can two passing planes reveal where a clip was recorded? I built a Python tool that takes two audio or video clips from the same spot and estimates the location by matching each flyover’s changing pitch to historical flight tracks.</p>
       <p><a href="https://github.com/KhyBolt/aircraft-doppler">Aircraft Doppler on GitHub</a></p>
-      <p class="doppler-inspiration"><a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s YouTube video</a> gave me the idea. This is my own implementation.</p>
+      <p class="doppler-inspiration">Inspired by <a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s YouTube video</a>.</p>
     </div>
     <section id="livermore" class="livermore-section" aria-labelledby="livermore-title">
       <div class="livermore-heading">
-        <h2 id="livermore-title">Two flyovers in Livermore</h2>
+        <h2 id="livermore-title">Example Case: Livermore Audio Clip</h2>
         <p class="livermore-meta">California · <time datetime="2026-05-17">17 May 2026</time></p>
       </div>
-      <p id="livermore-archive" class="livermore-example-copy">I pulled the pitch tracks straight from two phone recordings, 17 minutes apart, and searched a full day of flight data without giving the tool the flight IDs.</p>
-      <p class="livermore-example-copy">It ranked the right pair, N9393T → N86LP, <strong>first out of 12,215</strong> pairs with track coverage. The best fit was about <strong>405 m</strong> from the study’s phone location.</p>
+      <p id="livermore-archive" class="livermore-example-copy">I found two phone recordings online from the same spot in Livermore. I gave the tool the date, the general area and the 17-minute gap between clips, then let it search a full day of flight tracks.</p>
+      <p class="livermore-example-copy">It ranked the correct aircraft pair <strong>first out of 12,215</strong> candidates. The best-fit location was about <strong>405 m</strong> from the recording location reported in the study.</p>
       <figure id="search" class="livermore-figure" aria-labelledby="livermore-title">
         <div class="livermore-tools" id="livermore-tools" role="group" aria-label="Map controls" hidden>
           <button id="livermore-in" class="livermore-zoom" type="button" aria-label="Zoom in">+</button>
