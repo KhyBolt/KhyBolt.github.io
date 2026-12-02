@@ -13,7 +13,6 @@
   --doppler-font: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
   --rail: 56rem;
   --gutter: clamp(1rem, 4.25vw, 3rem);
-  --measure: 67ch;
   --body-size: clamp(1rem, .98rem + .18vw, 1.08rem);
   --space-section: clamp(1.5rem, 3.25vw, 2.5rem);
   --space-item: clamp(.875rem, 1.8vw, 1.25rem);
@@ -85,7 +84,6 @@ a:hover {
 .livermore-audio h3 { font-size: clamp(1.25rem, 1.02rem + .75vw, 1.625rem); }
 
 .doppler-intro > p, .livermore-example-copy, .livermore-audio > p {
-  max-width: var(--measure);
   color: var(--muted);
   font-size: var(--body-size);
   line-height: 1.58;
