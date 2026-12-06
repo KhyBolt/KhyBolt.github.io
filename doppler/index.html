@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./styles.css?v=geolocation1">
   <link rel="stylesheet" href="../assets/reference.css?v=3c0a95a69a355b7d">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./livermore.css?v=livermore-wide-prose1">
+  <link rel="stylesheet" href="./livermore.css?v=layout1">
   <script src="../assets/reference-theme.js?v=d18b26892c06b6e3"></script>
   <script src="./assets/leaflet/leaflet.js" defer></script>
   <script src="./livermore.js?v=livermore-full-day2" defer></script>
@@ -38,16 +38,18 @@
   <main class="shell">
     <div class="doppler-intro">
       <h1>Aircraft Geolocation with Audio</h1>
-      <p>Can passing planes give away where a recording was made? I built a Python tool that looks for flyovers in a single audio or video file. When it can pick out two clear flyovers, it matches their changing pitch to historical flight tracks to estimate where the recording was made.</p>
-      <p><a href="https://github.com/KhyBolt/aircraft-doppler">Aircraft Doppler on GitHub</a></p>
-      <p class="doppler-inspiration">Inspired by <a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s YouTube video</a>.</p>
+      <p class="doppler-lead">Can passing planes give away where a recording was made? I built a Python tool that estimates the location by matching the changing pitch of two clear flyovers in a single audio or video file to historical flight tracks.</p>
+      <div class="doppler-intro-links">
+        <a class="doppler-repo-link" href="https://github.com/KhyBolt/aircraft-doppler">Aircraft Doppler on GitHub <span aria-hidden="true">↗</span></a>
+        <p>Inspired by <a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s YouTube video</a>.</p>
+      </div>
     </div>
     <section id="livermore" class="livermore-section" aria-labelledby="livermore-title">
       <div class="livermore-heading">
         <h2 id="livermore-title">Example Case: Livermore</h2>
         <p class="livermore-meta">California · <time datetime="2026-05-17">17 May 2026</time></p>
       </div>
-      <p id="livermore-archive" class="livermore-example-copy">For the Livermore example, I used phone recordings from the study. I gave the tool the date, general area and the 17-minute gap between the recordings, then let it search a full day of flight tracks.</p>
+      <p id="livermore-archive" class="livermore-example-copy">I used two phone recordings taken from the same spot in Livermore. I gave the tool the date, the general area and the 17-minute gap between recordings, then let it search a full day of flight tracks.</p>
       <p class="livermore-example-copy">It ranked the correct aircraft pair <strong>first out of 12,215</strong> candidates. The best-fit location was about <strong>405 m</strong> from the recording location reported in the study.</p>
       <figure id="search" class="livermore-figure" aria-labelledby="livermore-title">
         <div class="livermore-tools" id="livermore-tools" role="group" aria-label="Map controls" hidden>
@@ -87,12 +89,17 @@
       </figure>
       <section class="livermore-audio" aria-labelledby="livermore-audio-title">
         <h3 id="livermore-audio-title">Hear the flyovers</h3>
-        <p>Phone recordings from the same spot in Livermore, released with <a href="https://arxiv.org/html/2611.12033v1">Praveen Pathak and colleagues’ study</a>.</p>
         <div class="livermore-audio-grid">
-          <div class="livermore-audio-item">N9393T <audio aria-label="N9393T flyover recording" controls preload="none" src="./assets/livermore/N9393T.mp3"></audio></div>
-          <div class="livermore-audio-item">N86LP <audio aria-label="N86LP flyover recording" controls preload="none" src="./assets/livermore/N86LP.mp3"></audio></div>
+          <div class="livermore-audio-item">
+            <span>N9393T</span>
+            <audio aria-label="N9393T flyover recording" controls preload="none" src="./assets/livermore/N9393T.mp3"></audio>
+          </div>
+          <div class="livermore-audio-item">
+            <span>N86LP</span>
+            <audio aria-label="N86LP flyover recording" controls preload="none" src="./assets/livermore/N86LP.mp3"></audio>
+          </div>
         </div>
-        <p class="livermore-credit">MP3 conversions and plotted flight paths from <a href="https://doi.org/10.5281/zenodo.24075029">Pathak’s study data</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+        <p class="livermore-credit">Audio and flight paths from <a href="https://arxiv.org/html/2611.12033v1">Praveen Pathak and colleagues’ study</a> (<a href="https://doi.org/10.5281/zenodo.24075029">source data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Audio converted to MP3.</p>
       </section>
       <nav id="evidence" class="livermore-links" aria-label="Project links">
         <a href="https://github.com/KhyBolt/aircraft-doppler#analyze-a-local-recording">Run it on your own recordings</a>
