@@ -65,6 +65,8 @@
 #ask { padding-top: clamp(11.5rem, 33.5svh, 25rem); }
 .portfolio-projects {
   --project-caption-tint: rgb(0 0 0 / .48);
+  max-width: 52rem;
+  margin-inline: auto;
   color: var(--focal-ink);
   padding-top: clamp(5.25rem, 12svh, 8rem);
 }
@@ -96,12 +98,11 @@
   letter-spacing: -.022em;
 }
 .portfolio-projects .project-grid {
-  width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 25rem));
-  justify-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
 }
 .portfolio-projects .tile-link {
+  height: 100%;
   padding: .375rem;
   border: 1px solid var(--glass-edge);
   border-radius: .65rem;
@@ -159,9 +160,16 @@
 }
 .public-portfolio .portfolio-view .portfolio-headline:focus { outline: none; }
 
+@media (min-width: 921px) {
+  .portfolio-projects { max-width: 74rem; }
+  .portfolio-projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portfolio-projects .project-tile:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
+
 @media (max-width: 620px) {
   #ask { padding-top: clamp(11rem, 33.5svh, 19rem); }
-  .portfolio-projects .project-grid { grid-template-columns: minmax(0, 25rem); }
+  .portfolio-projects { max-width: 25rem; }
+  .portfolio-projects .project-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .portfolio-wake {
@@ -179,7 +187,6 @@
 }
 
 .corner-pond-description { display: block; margin-top: .15rem; }
-.portfolio-projects .tile-resource-link { height: 100%; }
 .tile-resource-link small {
   display: block;
   margin-top: .25rem;
