@@ -6,6 +6,7 @@
 .portfolio-nav {
   --nav-ink: #fbfcfa;
   --nav-frost: rgba(0, 0, 0, .26);
+  --nav-sparkle: #a3eee0;
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
   right: max(20px, env(safe-area-inset-right));
@@ -16,6 +17,7 @@
 [data-reference-theme="light"] .portfolio-nav {
   --nav-ink: #121512;
   --nav-frost: rgba(255, 255, 252, .26);
+  --nav-sparkle: #24746a;
 }
 .portfolio-nav a {
   position: relative;
@@ -53,6 +55,44 @@
 }
 .portfolio-nav a:hover::after,
 .portfolio-nav a:focus-visible::after { opacity: .9; }
+
+.portfolio-nav-sparkle {
+  position: absolute;
+  inset-block-start: .125em;
+  inset-inline-end: 0;
+  width: 1.05em;
+  height: .85em;
+  pointer-events: none;
+}
+.portfolio-nav-sparkle::before,
+.portfolio-nav-sparkle::after {
+  content: "";
+  position: absolute;
+  background: var(--nav-sparkle);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  opacity: .76;
+}
+.portfolio-nav-sparkle::before {
+  inset: auto auto 0 0;
+  width: .73em;
+  height: .73em;
+}
+.portfolio-nav-sparkle::after {
+  inset: 0 0 auto auto;
+  width: .35em;
+  height: .35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-nav-sparkle::before,
+  .portfolio-nav-sparkle::after { animation: portfolio-nav-twinkle 2.15s ease-in-out 2; }
+  .portfolio-nav-sparkle::after { animation-delay: .16s; }
+}
+@keyframes portfolio-nav-twinkle {
+  32% { opacity: 1; transform: scale(1.28); }
+  62% { opacity: .76; transform: scale(1); }
+}
+
 .portfolio-views { position: relative; }
 .portfolio-view { min-width: 0; }
 .portfolio-view.is-departing {
