@@ -20,9 +20,8 @@
   min-height: 44px;
   gap: .4rem;
   font-size: clamp(1rem, 1.5vw, 1.125rem);
-  font-weight: 700;
   text-decoration: none;
-  text-shadow: var(--glass-text-shadow), 0 0 5px var(--glass-text-edge);
+  text-shadow: 0 1px var(--glass-text-edge);
   -webkit-tap-highlight-color: transparent;
 }
 .portfolio-nav a::after {
@@ -31,7 +30,6 @@
   inset: auto 0 calc(50% - .9em);
   height: 2px;
   background: currentColor;
-  box-shadow: 0 0 4px var(--glass-text-edge);
   transform-origin: left;
   pointer-events: none;
 }
@@ -58,10 +56,14 @@
 
 #ask { padding-top: clamp(11.5rem, 33.5svh, 25rem); }
 .portfolio-projects {
+  --project-caption-tint: rgb(0 0 0 / .48);
   max-width: 52rem;
   margin-inline: auto;
   color: var(--focal-ink);
   padding-top: clamp(5.25rem, 12svh, 8rem);
+}
+:root[data-reference-theme="light"] .portfolio-projects {
+  --project-caption-tint: rgb(255 255 252 / .55);
 }
 .portfolio-projects .masthead {
   position: relative;
@@ -117,6 +119,8 @@
   opacity: .24;
 }
 .public-portfolio .portfolio-projects .tile-title {
+  position: relative;
+  isolation: isolate;
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -124,13 +128,21 @@
   gap: .2rem .65rem;
   margin-top: .2rem;
   padding: .6rem .65rem .65rem;
-  border-radius: .35rem;
-  background: var(--answer-fill);
   color: var(--focal-ink);
   font-size: .9375rem;
   line-height: 1.35;
   letter-spacing: normal;
-  text-shadow: none;
+  text-shadow: var(--glass-text-shadow);
+}
+.public-portfolio .portfolio-projects .tile-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: var(--project-caption-tint);
+  -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent);
+  mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent);
 }
 .portfolio-projects .tile-title small {
   grid-column: 1 / -1;
