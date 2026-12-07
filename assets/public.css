@@ -21,8 +21,20 @@
   gap: .4rem;
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   text-decoration: none;
-  text-shadow: 0 1px var(--glass-text-edge);
+  text-shadow: var(--glass-text-shadow);
   -webkit-tap-highlight-color: transparent;
+}
+.portfolio-nav a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .1rem -.85rem;
+  background: color-mix(in srgb, var(--glass-text-edge) 38%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent);
+  pointer-events: none;
 }
 .portfolio-nav a::after {
   content: "";
