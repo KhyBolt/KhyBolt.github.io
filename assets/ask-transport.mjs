@@ -1,10 +1,10 @@
-import { evidence, sources } from "./ask-claim-data.mjs?v=3";
+import { evidence, sources } from "./ask-claim-data.mjs?v=flyovers1";
 import {
   boundChatHistory, isAnswerLink, isBoundedText, isChatAnswer, isRecordId, isShareableChatText,
   MAX_ANSWER_FACTS, MAX_ANSWER_LINKS, MAX_ANSWER_SECTIONS, MAX_ASK_BODY_BYTES, MAX_CHAT_HISTORY_BYTES,
   MAX_FACT_BYTES, MAX_SECTION_FACTS, MAX_SUMMARY_FACTS, portfolioLinks,
 } from "./ask-protocol.mjs?v=career-chat7";
-import { isExcludedProfileQuestion, MAX_QUESTION, MAX_QUESTION_BYTES } from "./portfolio.mjs?v=7";
+import { isExcludedProfileQuestion, MAX_QUESTION, MAX_QUESTION_BYTES } from "./portfolio.mjs?v=flyovers1";
 
 const encoder = new TextEncoder();
 const approvedLinks = [...Object.values(portfolioLinks), ...Object.values(sources)];

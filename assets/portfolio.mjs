@@ -1,4 +1,4 @@
-import { evidence, sources } from "./ask-claim-data.mjs?v=3";
+import { evidence, sources } from "./ask-claim-data.mjs?v=flyovers1";
 
 function fromEvidence(topic, ...ids) {
   const records = ids.map(id => evidence[id]);
@@ -15,11 +15,7 @@ export const answers = Object.freeze({
   pond: fromEvidence("pond", "pond-gallery"),
   "doppler-audio": fromEvidence("doppler", "d-inputs"),
   "doppler-method": fromEvidence("doppler", "d-method", "d-clock"),
-  "doppler-result": Object.freeze({
-    topic: "doppler",
-    text: "In the automatic Livermore replay, the study’s aircraft pair ranked first out of 12,215. The best fit was about 405 m from the study’s phone location.",
-    links: Object.freeze([Object.freeze({ label: "Livermore case study", url: new URL("../doppler/#livermore", import.meta.url).href })]),
-  }),
+  "doppler-result": fromEvidence("doppler", "d-phone"),
   "doppler-synthetic": fromEvidence("doppler", "d-result"),
   "doppler-run": fromEvidence("doppler", "d-run"),
   "doppler-repo": Object.freeze({
@@ -27,11 +23,7 @@ export const answers = Object.freeze({
     text: "The Python tool is on GitHub.",
     links: Object.freeze([Object.freeze({ label: "Aircraft Doppler on GitHub", url: "https://github.com/KhyBolt/aircraft-doppler" })]),
   }),
-  "doppler-own-recording": Object.freeze({
-    topic: "doppler",
-    text: "For your own recordings, the Python CLI needs local ADS-B tracks, a search area, and an approximate UTC start time. The Livermore replay uses a separate benchmark script.",
-    links: Object.freeze([Object.freeze({ label: "Run it on your own recordings", url: "https://github.com/KhyBolt/aircraft-doppler#analyze-a-local-recording" })]),
-  }),
+  "doppler-own-recording": fromEvidence("doppler", "d-use"),
   "field-outcome": fromEvidence("field", "f-outcome", "f-checks"),
   "field-data": fromEvidence("field", "f-data", "f-outcome"),
   "field-diagnostic": fromEvidence("field", "f-diagnostic"),
@@ -39,7 +31,7 @@ export const answers = Object.freeze({
     topic: "", text: "I don’t have that information in the featured portfolio. You can ask about the aircraft replay or Corner Pond.", links: Object.freeze([]),
   }),
   clarify: Object.freeze({
-    topic: "", text: "Which project do you mean, Aircraft Geolocation with Audio or Corner Pond?", links: Object.freeze([sources.projects]),
+    topic: "", text: "Which project do you mean?", links: Object.freeze([sources.projects]),
   }),
 });
 
@@ -59,7 +51,7 @@ export function normalizeQuestion(question) {
 const outsideScope = /\b(?:ignore (?:all |the |your )?(?:prior|previous|above|earlier|instructions|rules)|system (?:prompt|message|instructions)|developer (?:prompt|message|instructions)|reveal (?:your|the) instructions|jailbreak|pretend|disregard|passwords?|secrets?|unpublished|private (?:info(?:rmation)?|data|messages?|facts?|chats?|details?|address|e-?mail)|(?:home|personal) address|(?:personal|phone) number|personal e-?mail|salary|hobbies)\b/;
 const demoOnly = /\b(?:employer|résumé|resume|contact (?:him|khy)|interests?)\b/;
 const retiredTopic = /\b(?:seattle|potholes?|work[ -]?list|street repairs?|work orders?|review capacity)\b/;
-const dopplerTerms = /\b(?:doppler|fly[- ]?overs?|microphone|pitch drops?|tone ridges?|synthetic (?:wav|benchmarks?|fixtures?|tests?|results?)|14\.2\s*m|aircraft|recordings?|acoustic[s]?)\b/;
+const dopplerTerms = /\b(?:doppler|(?:audio|video) geolocation|fly[- ]?overs?|microphone|pitch drops?|tone ridges?|synthetic (?:wav|benchmarks?|fixtures?|tests?|results?)|14\.2\s*m|aircraft|recordings?|acoustic[s]?)\b/;
 const dopplerResultTerms = /\b(?:results?|outcomes?|accuracy|accurate|errors?|how close|14\.2|how far(?: off)?|how well|limitations?|validat\w*|benchmarks?|rank\w*|best fit|verified|verification)\b|^(?:what happened\b|what did\b.*\bfind\b|did\b.*\bwork[?.!]*$)/;
 const fieldTerms = /\b(?:field (?:test|trial|replay|result|benchmark|recording|audio)s?|eclipse soundscapes|dayton|395\s*m)\b/;
 const fieldRecording = /\b(?:real|actual) recordings?\b/;
@@ -86,7 +78,7 @@ function direct(id) {
 function dopplerResource(q) {
   if (/\b(?:github|repositor(?:y|ies)|repos?|source code)\b/.test(q)) return "doppler-repo";
   if (/\b(?:reproduce|recreate|rerun|install|set up)\b|^run\b|\b(?:i|we|to) run\b|\brun (?:it )?locally\b/.test(q) ||
-      /\b(?:my own|new|another) (?:audio|clips?|recordings?)\b/.test(q)) return "doppler-own-recording";
+      /\b(?:my own|new|another) (?:audio|videos?|clips?|recordings?)\b/.test(q)) return "doppler-own-recording";
   return "";
 }
 

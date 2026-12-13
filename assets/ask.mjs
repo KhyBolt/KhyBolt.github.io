@@ -1,7 +1,7 @@
-import { evidence, sources } from "./ask-claim-data.mjs?v=3";
+import { evidence, sources } from "./ask-claim-data.mjs?v=flyovers1";
 import { isChatAnswer, isShareableChatText, MAX_CHAT_TURNS, portfolioLinks } from "./ask-protocol.mjs?v=career-chat7";
-import { createClientTransport } from "./ask-transport.mjs?v=5";
-import { answers, normalizeQuestion, MAX_QUESTION, MAX_QUESTION_BYTES, nextTopic, routeQuestion } from "./portfolio.mjs?v=7";
+import { createClientTransport } from "./ask-transport.mjs?v=flyovers1";
+import { answers, normalizeQuestion, MAX_QUESTION, MAX_QUESTION_BYTES, nextTopic, routeQuestion } from "./portfolio.mjs?v=flyovers1";
 
 export { createClientTransport };
 
@@ -87,13 +87,15 @@ const unshareableQuestion = {
   links: [],
 };
 const projectShortcut = /^(?:open|show|view)(?: me)? (?:the )?projects[?.!]*$/u;
-const aircraftOverview = /^(?:tell me about|what (?:is|was)) (?:the )?aircraft geolocation(?: with audio)?(?: project)?[?.!]*$/u;
+const aircraftOverview = /^(?:tell me about|what (?:is|was)) (?:the )?(?:doppler project|(?:aircraft doppler|aircraft geolocation(?: with audio)?|audio and video geolocation)(?: project)?)[?.!]*$/u;
 const resumeLink = portfolioLinks.resume;
 
 function localReply(question, prior) {
   const normalized = normalizeQuestion(question);
-  const id = (aircraftOverview.test(normalized) ? "doppler-method" : routeQuestion(question, prior).direct) || "not-known";
-  return { id, topic: nextTopic(id, prior, question), answer: id !== "not-known" ? answers[id] : undefined };
+  const overview = aircraftOverview.test(normalized);
+  const id = (overview ? "doppler-method" : routeQuestion(question, prior).direct) || "not-known";
+  const shortcut = overview || id === "doppler-repo" || id === "doppler-own-recording";
+  return { id, shortcut, topic: nextTopic(id, prior, question), answer: id !== "not-known" ? answers[id] : undefined };
 }
 
 function nearEnd() {
@@ -378,7 +380,7 @@ async function submitQuestion() {
     } else {
       const local = localReply(question, topic);
       let result;
-      if (remote && local.id !== "doppler-repo" && local.id !== "doppler-own-recording") {
+      if (remote && !local.shortcut) {
         activeRequest = new AbortController();
         showPendingAnswer();
         result = await remote(question, activeRequest.signal, history);
@@ -413,6 +415,7 @@ async function submitQuestion() {
           answer = result.reason === "filtered" ? filteredAnswer : local.answer ?? unsupported;
         } else {
           answer = local.answer ?? serviceFallback;
+          if (local.shortcut && isChatAnswer([answer.text])) rememberReply(question, [answer.text]);
         }
         topic = result?.reason === "filtered" || result?.reason === "unreviewed-case" ? "" : local.topic;
       }
