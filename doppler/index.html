@@ -3,153 +3,252 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Aircraft Doppler estimates where audio or video was recorded by matching the sound of passing planes to public flight tracks. Hear it in a Livermore field test.">
-  <title>Aircraft Doppler — Khy Bolt</title>
   <link rel="canonical" href="https://khybolt.github.io/doppler/">
+  <meta name="theme-color" content="#07090b">
+  <meta name="description" content="See how two planes in the background of an audio clip or video can reveal where it was recorded. Replay both flyovers over Livermore and try Aircraft Doppler.">
+  <title>Aircraft Doppler — Khy Bolt</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/reference.css?v=3c0a95a69a355b7d">
-  <link rel="stylesheet" href="./showcase.css?v=3">
+  <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="expanded.css">
   <script src="../assets/reference-theme.js?v=d18b26892c06b6e3"></script>
-  <script src="./showcase.js?v=1" defer></script>
+  <script src="replay.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#recordings">Skip to the recordings</a>
-  <header>
-    <a href="../" class="back"><span aria-hidden="true">←</span> Portfolio</a>
-    <a class="install" href="https://github.com/KhyBolt/aircraft-doppler#install">Install the tool <span aria-hidden="true">↗</span></a>
-    <button type="button" id="reference-theme" class="theme-switch" role="switch" aria-checked="false"
-      aria-label="Light theme" title="Switch to light theme" hidden>
-      <span class="theme-track" aria-hidden="true">
-        <span class="theme-knob">
-          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" focusable="false">
-            <path d="M19.5 15A8.3 8.3 0 0 1 9 4.5 8.3 8.3 0 1 0 19.5 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" focusable="false">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-        </span>
-      </span>
+  <header class="frame">
+    <a href="../#projects" class="back">
+      <svg width="21" height="21" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
+      Portfolio
+    </a>
+    <button type="button" id="reference-theme" role="switch" aria-checked="false" aria-label="Light theme" hidden>
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g>
+        <path class="moon" d="M20 15A9.4 9.4 0 0 1 9 4 8.5 8.5 0 1 0 20 15Z"/>
+      </svg>
     </button>
+    <a href="#try" class="install">Install the tool
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v17m7-7-7 7-7-7"/></svg>
+    </a>
   </header>
-  <main id="livermore">
-    <div class="intro">
-      <h1>Finding where a recording was made</h1>
-      <p>I built Aircraft Doppler to estimate where audio or video was recorded. It finds two flyovers in the background and matches the changing engine pitch to public flight tracks.</p>
-    </div>
 
-    <section id="search" aria-label="Livermore flight replay">
-      <figure class="chart" aria-label="Two separate flights over Livermore, California on May 16, 2026">
-        <img class="terrain" width="1360" height="1020" alt="Aerial view of Livermore, California" src="./assets/may16/valley.jpg" fetchpriority="high">
-        <svg class="map" viewBox="0 0 800 600" aria-hidden="true">
-          <defs>
-            <path id="aircraft" d="M0-19C-2-19-3-15-3-10L-3-5-17 4V8L-3 4-2 13-7 16V18L0 17 7 18V16L2 13 3 4 17 8V4L3-5 3-10C3-15 2-19 0-19Z"/>
-          </defs>
-          <g class="route pass-1">
-            <path class="trail"/>
-            <path class="segment"/>
-            <path class="line"/>
-            <use href="#aircraft"/>
-          </g>
-          <g class="route pass-2">
-            <path class="trail"/>
-            <path class="segment"/>
-            <path class="line"/>
-            <use href="#aircraft"/>
-          </g>
-          <g transform="translate(401.16 175.29)" class="phone-point">
-            <circle r="15" fill="none" stroke="#fff" stroke-width="2"/>
-            <circle r="6.5" fill="#fff"/>
-          </g>
-        </svg>
-        <span class="phone-label">Phone</span>
-        <div class="scale">1&nbsp;km</div>
-        <div class="detail" id="distance" hidden>
-          <svg viewBox="0 0 420 315" role="img" aria-label="The estimated position is 8.3 metres southeast of the reported phone position. Each grid square spans one metre.">
-            <defs>
-              <pattern id="metres" width="20" height="20" patternUnits="userSpaceOnUse" x="2" y="0">
-                <path d="M0 20V0H20" stroke="currentColor" opacity=".28" stroke-width="1" fill="none"/>
-              </pattern>
-            </defs>
-            <rect width="420" height="315" fill="url(#metres)"/>
-            <path d="M182 60l57 156" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <circle cx="182" cy="60" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
-            <circle cx="239" cy="216" r="6" fill="currentColor"/>
-            <text x="167" y="65" text-anchor="end">Reported phone</text>
-            <text x="254" y="221">Estimate</text>
-            <text class="measurement" x="227" y="143">8.3 m</text>
-            <text class="unit" x="14" y="25">1 m grid</text>
-          </svg>
-        </div>
-        <button class="compare" type="button" aria-controls="distance" aria-expanded="false" hidden>
-          <svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4 4M5 7.5h5"/><path class="plus" d="M7.5 5v5"/>
-          </svg>
-          <span>Compare positions</span>
-        </button>
-        <figcaption>Livermore, CA <span aria-hidden="true">·</span> <time datetime="2026-05-16">16 May 2026</time></figcaption>
-      </figure>
-      <div id="recordings" tabindex="-1">
-      <p class="recording-help">Play or drag across a plot to follow the plane.</p>
-      <article class="pass pass-1" data-pass="1" aria-labelledby="flight-1">
-        <div class="controls">
-          <button class="toggle" type="button" aria-label="Play the first flyover" disabled>
-            <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20">
-              <path class="play" d="M5 2.5 17 10 5 17.5Z"/>
-              <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+  <main id="livermore">
+    <section class="replay" aria-labelledby="title" id="replay">
+      <div class="stage frame">
+        <div class="intro">
+          <div class="identity">
+            <svg viewBox="0 0 56 32" width="50" height="30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
+              <path d="M1 15v2m5-6v10m6-15v20m6-24v28m6-22v16m6-12v8m6-14v20m6-23v26m6-20v14m6-9v4"/>
             </svg>
+            Aircraft Doppler
+          </div>
+          <h1 id="title">Where was<br> this recorded?</h1>
+          <p>I built a tool that estimates where an audio clip or video was recorded. It matches the changing pitch of two planes in the background to public flight tracks.</p>
+          <a href="#result" class="read-result">See the result
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3v17m7-7-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <figure class="scene" aria-label="Two flight paths over Livermore, California">
+          <div class="surface">
+            <img class="valley" src="./assets/may16/valley.webp" srcset="./assets/may16/valley-sm.webp 1360w, ./assets/may16/valley.webp 2560w" sizes="(max-width: 800px) 132vw, 91vw" alt="The Livermore valley seen from the south, with ridges and streets drawn in relief." width="2560" height="1640" fetchpriority="high" draggable="false">
+            <canvas id="relief" aria-hidden="true"></canvas>
+            <canvas id="air" aria-hidden="true"></canvas>
+            <button class="phone" type="button" aria-label="Drag the phone" aria-describedby="move-guide" hidden>
+              <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                <rect x="7.5" y="1.5" width="17" height="29" rx="4" stroke="currentColor" stroke-width="2.4" fill="#0b0e12"/>
+                <path d="M13 26.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span><svg class="icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 2v16M2 10h16M7 5l3-3 3 3M7 15l3 3 3-3M5 7l-3 3 3 3m10-6 3 3-3 3"/></svg>Drag the phone</span>
+            </button>
+          </div>
+          <figcaption>
+            <span>Livermore, CA</span>
+            <time datetime="2026-05-16">16 May 2026</time>
+            <button id="expand" type="button" aria-label="Explore map" title="Expand replay" aria-expanded="false" hidden>
+              <span>Explore map</span>
+              <svg viewBox="0 0 24 24" width="21" height="21" class="icon" aria-hidden="true">
+                <path class="open" d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/>
+                <path class="close" d="M5 5l14 14M5 19 19 5"/>
+              </svg>
+            </button>
+          </figcaption>
+          <div class="view-tools" hidden>
+            <button type="button" id="home-view" aria-label="Reset map rotation" title="Reset map rotation">
+              <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" class="compass">
+                <circle r="18.5" cx="20" cy="20" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+                <path d="M20 6l-6 17 6-4 6 4Z" fill="currentColor"/>
+                <path d="M20 33l-5-8 5-3 5 3Z" fill="currentColor" opacity=".48"/>
+              </svg>
+            </button>
+            <button type="button" id="overhead" aria-pressed="false">Top view</button>
+            <span>Drag the map to rotate</span>
+          </div>
+          <div class="orbit-status" role="status"></div>
+          <div id="move-guide" class="sr">Drag or use the arrow keys to move the phone. Press Enter to try a different position and Escape to reset. A dashed line on each plot shows the predicted pitch.</div>
+        </figure>
+      </div>
+
+      <div class="deck frame" id="recordings" tabindex="-1">
+        <div class="guide">
+          <p class="instruction">Play a clip or drag across its plot.</p>
+          <p class="legend" hidden><i aria-hidden="true"></i>Predicted pitch <span></span></p>
+          <button class="reset" type="button" hidden>
+            <svg width="17" height="17" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.2 7M4 4v7h7"/></svg>
+            Reset phone
           </button>
-          <h2 id="flight-1">First flyover</h2>
-          <span class="pitch" aria-hidden="true">130 Hz</span>
-          <span class="timer"><span class="elapsed">0:00</span> / 0:30</span>
+          <p class="gap">Same phone · 41 minutes apart</p>
         </div>
-        <div class="spectrum">
-          <img width="1000" height="321" src="./assets/may16/pass-1.webp" alt="Spectrogram of the first excerpt. The bright line drops from about 130 to 103 Hz." draggable="false">
-          <div class="cursor" aria-hidden="true"><i></i></div>
-          <input type="range" min="0" max="30" step="0.1" value="0" aria-label="Seek through the first flyover">
+        <div class="tracks">
+          <article class="pass pass-1" aria-labelledby="flight-1">
+            <div class="controls">
+              <button class="toggle" type="button" aria-label="Play the first flyover" disabled>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path class="play" d="M6.7 4.7Q6.7 3.2 8 4L20 11.15Q21.35 12 20 12.85L8 20Q6.7 20.8 6.7 19.3Z"/>
+                  <path class="pause" d="M5.5 4h4.6v16H5.5zm8.4 0h4.6v16h-4.6z"/>
+                </svg>
+              </button>
+              <div class="pass-label">
+                <h2 id="flight-1">First flyover</h2>
+                <time datetime="2026-05-16T16:38:18Z"><span class="sr">Recording began at </span>16:38:18 UTC</time>
+              </div>
+              <span class="timer"><span class="elapsed">0:00</span> / 0:30</span>
+              <span class="pitch" aria-hidden="true"><span>130</span> Hz</span>
+            </div>
+            <div class="plot">
+              <div class="frequency" aria-hidden="true"><span>160 Hz</span><span>120</span><span>80</span></div>
+              <div class="spectrum">
+                <img width="1000" height="321" src="./assets/may16/pass-1.webp" alt="Over 30 seconds, the bright engine tone drops from about 130 to 103 Hz." draggable="false">
+                <svg viewBox="0 0 120 80" aria-hidden="true" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke"/></svg>
+                <div class="cursor" aria-hidden="true"><span></span></div>
+                <input type="range" min="0" max="30" step="0.1" value="0" aria-label="Seek through the first flyover" disabled>
+              </div>
+              <div class="plot-time" aria-hidden="true">
+                <span>0 s</span>
+                <span class="residual" title="Root mean square pitch difference across this clip" hidden></span>
+                <span>30 s</span>
+              </div>
+            </div>
+            <audio preload="none" src="./assets/may16/pass-1.mp3" controls></audio>
+          </article>
+          <article class="pass pass-2" aria-labelledby="flight-2">
+            <div class="controls">
+              <button class="toggle" type="button" aria-label="Play the second flyover" disabled>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path class="play" d="M6.7 4.7Q6.7 3.2 8 4L20 11.15Q21.35 12 20 12.85L8 20Q6.7 20.8 6.7 19.3Z"/>
+                  <path class="pause" d="M5.5 4h4.6v16H5.5zm8.4 0h4.6v16h-4.6z"/>
+                </svg>
+              </button>
+              <div class="pass-label">
+                <h2 id="flight-2">Second flyover</h2>
+                <time datetime="2026-05-16T17:19:46Z"><span class="sr">Recording began at </span>17:19:46 UTC</time>
+              </div>
+              <span class="timer"><span class="elapsed">0:00</span> / 0:46</span>
+              <span class="pitch" aria-hidden="true"><span>135</span> Hz</span>
+            </div>
+            <div class="plot">
+              <div class="frequency" aria-hidden="true"><span>160 Hz</span><span>120</span><span>80</span></div>
+              <div class="spectrum">
+                <img width="1534" height="321" src="./assets/may16/pass-2.webp" alt="Over 46 seconds, the bright engine tone drops from about 135 to 114 Hz." draggable="false">
+                <svg viewBox="0 0 184 80" aria-hidden="true" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke"/></svg>
+                <div class="cursor" aria-hidden="true"><span></span></div>
+                <input type="range" min="0" max="46" step="0.1" value="0" aria-label="Seek through the second flyover" disabled>
+              </div>
+              <div class="plot-time" aria-hidden="true">
+                <span>0 s</span>
+                <span class="residual" title="Root mean square pitch difference across this clip" hidden></span>
+                <span>46 s</span>
+              </div>
+            </div>
+            <audio preload="none" src="./assets/may16/pass-2.mp3" controls></audio>
+          </article>
         </div>
-        <audio preload="none" src="./assets/may16/pass-1.mp3"></audio>
-        <noscript><a href="./assets/may16/pass-1.mp3">Listen to the first flyover (MP3)</a></noscript>
-      </article>
-      <article class="pass pass-2" data-pass="2" aria-labelledby="flight-2">
-        <div class="controls">
-          <button class="toggle" type="button" aria-label="Play the second flyover" disabled>
-            <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20">
-              <path class="play" d="M5 2.5 17 10 5 17.5Z"/>
-              <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
-            </svg>
-          </button>
-          <h2 id="flight-2">Second flyover</h2>
-          <span class="pitch" aria-hidden="true">135 Hz</span>
-          <span class="timer"><span class="elapsed">0:00</span> / 0:46</span>
-        </div>
-        <div class="spectrum">
-          <img width="1534" height="321" src="./assets/may16/pass-2.webp" alt="Spectrogram of the second excerpt. The bright line drops from about 135 to 114 Hz." draggable="false">
-          <div class="cursor" aria-hidden="true"><i></i></div>
-          <input type="range" min="0" max="46" step="0.1" value="0" aria-label="Seek through the second flyover">
-        </div>
-        <audio preload="none" src="./assets/may16/pass-2.mp3"></audio>
-        <noscript><a href="./assets/may16/pass-2.mp3">Listen to the second flyover (MP3)</a></noscript>
-      </article>
+        <p class="sr" id="announce" role="status"></p>
+        <p class="error" role="status" hidden></p>
       </div>
     </section>
-    <p id="error" role="status" hidden></p>
 
-    <p id="evidence">I tested it on two clips from the same phone, recorded 41 minutes apart in Livermore. My closest estimate was <strong>8.3&nbsp;m</strong> from the phone’s reported position.</p>
-    <details>
-      <summary>How I estimated the location</summary>
-      <div>
-        <p>The bright line in each plot follows an engine tone. It sounds higher as the plane approaches and lower after it passes. That shift is the Doppler effect.</p>
-        <p>I gave the tool an approximate start time, the gap between recordings, a search area 10&nbsp;km across and an estimated height. It downloaded 275 flight segments, tested possible phone positions and checked its predictions against parts of the recordings it had set aside. Both flights had to agree on one position and one clock offset.</p>
-        <p>I used the full recordings for the search and compared the result with the study’s phone position afterward. Across the phone estimates returned at two test sites with the default settings, the median error was <strong>105&nbsp;m</strong>.</p>
-        <p>To repeat this run, choose <strong>Try the example</strong> in the app. You can also explore my <a href="may-17.html#livermore">earlier full-day search</a>.</p>
+    <section class="result frame" id="result" aria-labelledby="result-title">
+      <div class="finding">
+        <h2 id="result-title">How close did it get?</h2>
+        <p>I found these two clips online and compared my estimate with the location posted alongside them.</p>
+        <dl class="measurements">
+          <div>
+            <dt>Livermore</dt>
+            <dd><strong>8.3<span class="unit">&nbsp;m</span></strong> between my estimate and the phone.</dd>
+          </div>
+          <div>
+            <dt>Median error</dt>
+            <dd><strong>105<span class="unit">&nbsp;m</span></strong> Half the estimates in my tests were closer than this.</dd>
+          </div>
+        </dl>
       </div>
-    </details>
+      <figure class="solution">
+        <canvas id="search" role="img" aria-label="The estimated position is 8.3 metres southeast of the recording location."></canvas>
+        <figcaption class="search-controls" hidden>
+          <button type="button" aria-label="Show the 10 kilometre search" id="reveal">
+            <svg width="19" height="19" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>Replay search</span>
+          </button>
+          <div class="steps" role="group" aria-label="Inspect search stages">
+            <button type="button" aria-pressed="false">10 km</button>
+            <button type="button" aria-pressed="false">500 m</button>
+            <button type="button" aria-pressed="true">Detail</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="method frame" aria-labelledby="method-title">
+      <div class="method-intro">
+        <h2 id="method-title">How I found<br> the phone</h2>
+        <p>The bright line in each plot traces an engine tone. Listen for it dropping as the plane passes. That’s the Doppler effect. The shape of the pitch change depends on where the phone was relative to the flight path.</p>
+      </div>
+      <div class="method-copy">
+        <p>I gave the tool an approximate start time, the gap between recordings, an estimated recorder height and a search area 10 km across. It downloaded 275 flight segments and tested 483 positions before refining the estimate.</p>
+        <p>Both flyovers had to agree on one location and one correction to the phone’s clock. I used the full recordings for the search. The tool checked its predictions against sections of audio it had set aside.</p>
+        <aside class="map-note">
+          <p>Drag the phone to test another spot. The dashed line predicts the pitch there. The closer it follows the bright line, the smaller the pitch error. The recording, flight tracks, engine tones and timing stay fixed.</p>
+          <p>The map shows where each plane was when it emitted the sound you hear. I exaggerated the terrain relief to make the ridges easier to see.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="try frame" id="try" aria-labelledby="try-title">
+      <div>
+        <h2 id="try-title">Try your own recording</h2>
+        <p>Choose one audio or video file with two flyovers recorded from the same spot. Your file stays on your computer.</p>
+        <p>Enter the start time, time zone and a rough location, then choose <strong>Analyze recording</strong>. The app finds the flyovers and downloads the flight tracks for you.</p>
+        <p>To repeat the Livermore search, choose <strong>Try the example</strong>.</p>
+      </div>
+      <div class="setup">
+        <a href="https://github.com/KhyBolt/aircraft-doppler#install">Install from GitHub
+          <svg width="20" height="20" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+        </a>
+        <p>With Python 3.12, run these commands in a terminal to install and open the desktop app.</p>
+        <pre><code id="commands">python -m pip install https://github.com/KhyBolt/aircraft-doppler/archive/refs/heads/main.zip
+python -m aircraft_doppler app</code></pre>
+        <button type="button" id="copy" hidden>
+          <svg width="16" height="16" class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-8A1.5 1.5 0 0 0 2 3.5v8A1.5 1.5 0 0 0 3.5 13H4"/></svg>
+          <span role="status">Copy commands</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="notes frame">
+      <details>
+        <summary>Recordings, maps and credits</summary>
+        <div>
+          <p>Recordings, reference position and plotted paths by <a href="https://doi.org/10.5281/zenodo.24075029">Praveen Pathak</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). I trimmed the audio, raised the volume and converted it to MP3. I sampled and projected the paths for this replay.</p>
+          <p>Flight history and <a href="./assets/may16/model.json" download="livermore-model.json">adapted track data</a> from <a href="https://www.adsb.lol/docs/open-data/historical">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). Terrain from <a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> and <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer">USDA and USGS imagery from The National Map</a>. The close-up uses <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer">USGS NAIP Plus</a>.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s video</a>.</p>
+        </div>
+      </details>
+    </div>
   </main>
-  <footer>
-    <p>Recordings and plotted paths from <a href="https://doi.org/10.5281/zenodo.24075029">Praveen Pathak’s study</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). I trimmed the audio, raised the volume and converted it to MP3.</p>
-    <p>Flight history from <a href="https://www.adsb.lol/docs/open-data/historical">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). Imagery from <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer">USDA and USGS, The National Map</a>. Inspired by <a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s video</a>.</p>
+  <footer class="frame">
+    <a href="../">Khy Bolt</a>
+    <a href="#replay">Back to top ↑</a>
   </footer>
 </body>
 </html>

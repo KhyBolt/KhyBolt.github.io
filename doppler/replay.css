@@ -1,12 +1,12 @@
 @font-face {
   font-family: Geist;
-  src: url(geist.woff2) format("woff2");
+  src: url(./assets/geist.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Geist Mono";
-  src: url("../../assets/fonts/geist-mono.ttf") format("truetype");
+  src: url("../assets/fonts/geist-mono.ttf") format("truetype");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -102,8 +102,8 @@ header a, .read-result { min-height: 44px; gap: .5em; }
 .install { font-weight: 570; }
 header .icon, .read-result .icon { transition: transform .2s ease; }
 .back:hover .icon { transform: translateX(-4px); }
-.read-result:hover .icon { transform: translateY(4px); }
-.install:hover .icon { transform: translate(3px, -3px); }
+.install:hover .icon, .read-result:hover .icon { transform: translateY(4px); }
+
 #reference-theme {
   display: grid;
   place-items: center;
@@ -471,7 +471,7 @@ h1 {
   padding-block: clamp(46px, 5.8vw, 106px);
   border-top: 1px solid var(--rule);
 }
-.finding h2, .method h2 {
+.finding h2, .method h2, .try h2 {
   font-weight: 510;
   letter-spacing: -.052em;
   font-size: clamp(34px, 3.3vw, 58px);
@@ -539,14 +539,14 @@ h1 {
 .steps { gap: 1.5em; }
 #reveal { gap: .54em; }
 #reveal:hover, .steps button:hover, .steps [aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: .5em; }
-.method {
+.method, .try {
   display: grid;
   grid-template-columns: 1fr 1.18fr;
   gap: var(--gutter);
   padding-block: clamp(40px, 5vw, 87px);
   border-top: 1px solid var(--rule);
 }
-.method p, details div {
+.method p, .try p, details div {
   color: var(--secondary);
   font-size: clamp(16px, 1.24vw, 22px);
   line-height: 1.6;
@@ -562,9 +562,36 @@ h1 {
   border-top: 1px solid var(--rule);
 }
 .map-note p { color: var(--soft); font-size: .87em; }
+.try p { margin-top: 1em; max-width: 55ch; }
+.setup { min-width: 0; }
+.setup a, #copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  font-weight: 540;
+}
+.setup a {
+  color: var(--ground);
+  background: var(--ink);
+  padding: .52em 1em;
+  border-radius: 5px;
+  font-size: clamp(16px, 1.2vw, 22px);
+}
+.setup a:hover { background: var(--mint); }
+.setup pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 1.2em 0 .25em;
+  padding: .9em 0;
+  line-height: 1.75;
+  border-block: 1px solid var(--rule);
+}
+.setup code, #copy { font: 470 clamp(12.5px, 1vw, 17px)/1.6 var(--mono); }
+#copy:hover { text-decoration: underline; text-underline-offset: .25em; }
 .notes, details { border-bottom: 1px solid var(--rule); }
 .notes { border-top: 1px solid var(--rule); border-bottom: 0; }
-.notes strong { color: var(--ink); font-weight: 560; }
+.try strong, .notes strong { color: var(--ink); font-weight: 560; }
 summary {
   display: flex;
   align-items: center;
@@ -628,13 +655,13 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .guide { min-height: 56px; }
   .deck { scroll-margin-top: 40px; }
   .result { grid-template-columns: 1fr; gap: 1.85rem; padding-block: 42px; }
-  .finding h2, .method h2 { font-size: clamp(32px, 6.25vw, 48px); }
+  .finding h2, .method h2, .try h2 { font-size: clamp(32px, 6.25vw, 48px); }
   .measurements { max-width: 35rem; }
   .measurements strong { font-size: clamp(55px, 9.5vw, 77px); }
   .solution canvas { height: clamp(278px, 65vw, 405px); }
   .search-controls { font-size: 14px; }
   .steps { gap: 1.5em; }
-  .method { grid-template-columns: 1fr; gap: 1.25rem; }
+  .method, .try { grid-template-columns: 1fr; gap: 1.25rem; }
   .method h2 br { display: none; }
   .method-intro p { max-width: 60ch; }
   details div { grid-template-columns: 1fr; }

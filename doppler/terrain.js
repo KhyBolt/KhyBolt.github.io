@@ -48,9 +48,9 @@ export async function createTerrain(canvas, center) {
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 3072) return null;
 
   const image = new Image();
-  image.src = "relief.webp";
+  image.src = "./assets/may16/relief.webp";
   const [buffer] = await Promise.all([
-    fetch("heights.bin").then(r => r.arrayBuffer()),
+    fetch("./assets/may16/heights.bin").then(r => r.arrayBuffer()),
     image.decode()
   ]);
   if (buffer.byteLength !== 512 * 512 * 2) throw new Error("Incomplete height data");

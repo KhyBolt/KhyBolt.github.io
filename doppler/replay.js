@@ -221,8 +221,31 @@ async function load(url) {
   return response.json();
 }
 
+const copy = document.querySelector("#copy");
+if (navigator.clipboard?.writeText) {
+  const label = copy.querySelector("span");
+  const commands = document.querySelector("#commands");
+  let reset;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(commands.textContent);
+      label.textContent = "Commands copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(commands);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = "Copy the selected text";
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => { label.textContent = "Copy commands"; }, 3000);
+  });
+}
+
 try {
-  const [recordings, model] = await Promise.all([load("../assets/may16/passes.json"), load("model.json")]);
+  const [recordings, model] = await Promise.all([load("./assets/may16/passes.json"), load("./assets/may16/model.json")]);
   flights = recordings.flights;
   tracks = model.tracks;
   flights.forEach((f, i) => { f.height = tracks[i].height; });
