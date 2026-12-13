@@ -66,20 +66,20 @@
   mask-image: radial-gradient(ellipse at 50% 54%, #000c 9%, #000a 32%, #0003 62%, #0001 80%, transparent 100%);
 }
 .portfolio-focal > * { position: relative; }
-.portfolio-focal .masthead { margin: 0; gap: .6rem; text-align: center; }
+.portfolio-focal .masthead { margin: 0; text-align: center; }
 .portfolio-name {
   position: relative;
   margin: 0;
   color: var(--focal-muted);
-  font: 400 .9rem/1.35 "Reference Geist", ui-monospace, monospace;
+  font: 400 clamp(.9375rem, .85rem + .15vw, 1rem)/1.35 "Reference Geist", ui-monospace, monospace;
   letter-spacing: .035em;
 }
 .portfolio-headline {
   position: relative;
   margin: 0;
   color: var(--focal-ink);
-  font: 300 clamp(2.35rem, 4.35vw, 4.65rem)/1.03 "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-  letter-spacing: -.062em;
+  font: 300 clamp(2.125rem, 1.625rem + 2.55vw, 4.375rem)/1.04 "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
 
@@ -268,7 +268,7 @@
 @media (max-width: 620px) {
   .public-portfolio .shell { padding-top: clamp(11rem, 33.5svh, 19rem); }
   .portfolio-focal .masthead::before { top: -3.5rem; bottom: -.85rem; }
-  .portfolio-headline { font-size: clamp(1.6rem, 7.25vw, 2.65rem); }
+  #ask[data-conversation] .portfolio-headline { font-size: clamp(1.6rem, 7.25vw, 2.65rem); }
   .portfolio-ask { width: 100%; }
 }
 

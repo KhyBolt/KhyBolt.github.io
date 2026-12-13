@@ -82,6 +82,7 @@
 
 .portfolio-views { position: relative; }
 .portfolio-view { min-width: 0; }
+.portfolio-view .masthead { gap: .3rem; }
 .portfolio-view.is-departing {
   position: absolute;
   inset-inline: 0;
@@ -91,20 +92,19 @@
 
 #ask { padding-top: clamp(11.5rem, 33.5svh, 25rem); }
 .portfolio-projects {
-  --project-caption-tint: rgb(0 0 0 / .48);
+  --project-caption-tint: rgb(0 0 0 / .66);
   max-width: 52rem;
   margin-inline: auto;
   color: var(--focal-ink);
-  padding-top: clamp(5.25rem, 12svh, 8rem);
+  padding-top: clamp(4.5rem, 9svh, 6rem);
 }
 :root[data-reference-theme="light"] .portfolio-projects {
-  --project-caption-tint: rgb(255 255 252 / .55);
+  --project-caption-tint: rgb(255 255 252 / .68);
 }
 .portfolio-projects .masthead {
   position: relative;
   align-items: flex-start;
-  gap: .6rem;
-  margin: 0 0 clamp(1.45rem, 4vw, 2.75rem);
+  margin: 0 0 clamp(1.25rem, 2vw, 1.875rem);
   text-shadow: var(--glass-text-shadow);
 }
 .portfolio-projects .masthead::before {
@@ -122,13 +122,15 @@
 .portfolio-projects .portfolio-name { margin-inline-start: -.035em; }
 .portfolio-projects .portfolio-headline {
   margin-inline-start: -.07em;
-  letter-spacing: -.022em;
+  font-size: clamp(2.125rem, 1.625rem + 2.4vw, 3.75rem);
 }
 .portfolio-projects .project-grid {
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
   margin: 0;
 }
+.portfolio-projects .project-tile { container-type: inline-size; }
 .portfolio-projects .tile-link {
   display: flex;
   flex-direction: column;
@@ -144,6 +146,8 @@
 .portfolio-projects .tile-link:hover,
 .portfolio-projects .project-tile:focus-within .tile-link { border-color: var(--glass-active-edge); }
 .portfolio-projects .tile-frame {
+  flex: none;
+  aspect-ratio: 8 / 5;
   border: 0;
   border-radius: .35rem;
   background: var(--glass-fill);
@@ -160,13 +164,12 @@
   flex: 1;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr;
-  gap: .2rem .65rem;
+  gap: .2rem .45rem;
   margin-top: .2rem;
-  padding: .6rem .65rem .65rem;
+  padding: .55rem clamp(.25rem, 5cqi - .55rem, .625rem) .5rem;
   color: var(--focal-ink);
-  font-size: .9375rem;
-  line-height: 1.35;
-  letter-spacing: normal;
+  font: 400 clamp(.875rem, 5cqi, 1rem)/1.35 "Reference Geist", ui-monospace, monospace;
+  letter-spacing: -.02em;
   text-shadow: var(--glass-text-shadow);
 }
 .public-portfolio .portfolio-projects .tile-title::before {
@@ -183,7 +186,8 @@
   grid-column: 1 / -1;
   align-self: end;
   color: var(--focal-muted);
-  font-size: .75rem;
+  font-size: clamp(.75rem, 4.25cqi, .8125rem);
+  letter-spacing: normal;
 }
 .portfolio-projects .frame-step {
   right: 13px;
@@ -235,7 +239,25 @@
   pointer-events: none;
 }
 
-.corner-pond-link .tile-frame img { object-fit: contain; }
+/* Frame the pond between the game's controls and status bar. */
+.corner-pond-link [data-frame="0"] {
+  object-position: 80% center;
+  transform: scale(1.135);
+  transform-origin: center 69%;
+}
+.corner-pond-link [data-frame="1"] { object-position: left; }
+.corner-pond-link [data-frame="2"] {
+  object-position: right;
+  transform: scale(1.065);
+  transform-origin: right top;
+}
+.corner-pond-link [data-frame="3"] {
+  transform: scale(1.06);
+  transform-origin: center 28%;
+}
+.corner-pond-link [data-frame="4"] { object-position: right; }
+.site-preview { transform: scale(1.08); }
+
 .corner-pond-gallery {
   width: min(54rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
