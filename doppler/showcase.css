@@ -31,12 +31,13 @@ button, a, summary { touch-action: manipulation; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .skip { position: fixed; background: var(--paper); left: 1rem; top: 1rem; z-index: 10; padding: 12px; clip-path: inset(50%); }
 .skip:focus { clip-path: none; }
-header, .back, .source, .compare { display: flex; align-items: center; }
+header, .back, .install, .compare { display: flex; align-items: center; }
 header { font-size: .9rem; min-height: 72px; gap: 20px; }
 header a { min-height: 44px; text-decoration: none; gap: 7px; }
 header a:hover { text-decoration: underline; }
 .back span { font-size: 1.16em; }
-.source { margin-left: auto; }
+.install { margin-left: auto; font-size: 1rem; font-weight: 600; }
+.install span { font-size: 1.16em; font-weight: 400; }
 .theme-switch { margin-right: -6px; }
 .theme-track { transform: scale(.82); }
 .intro { margin: clamp(22px, 4vh, 48px) 0 32px; }
@@ -159,17 +160,7 @@ h2 { font-size: clamp(1rem, 1.4vw, 1.22rem); font-weight: 500; letter-spacing: -
   width: 11px;
   height: 11px;
 }
-#evidence {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  margin: 26px 0 24px;
-  font-size: 1rem;
-  color: var(--text);
-}
-#evidence p { max-width: 66ch; text-wrap: pretty; }
-.install { white-space: nowrap; font-weight: 600; color: var(--ink); display: flex; align-items: center; min-height: 44px; }
+#evidence { margin: 24px 0; max-width: 78ch; color: var(--text); text-wrap: pretty; }
 details { border-block: 1px solid var(--rule); color: var(--text); }
 summary { font-size: .975rem; list-style: none; display: flex; gap: 1rem; justify-content: space-between; align-items: center; min-height: 52px; }
 summary::-webkit-details-marker { display: none; }
@@ -202,9 +193,11 @@ footer { font-size: .84rem; color: var(--muted); padding: 24px 0 40px; line-heig
   .chart figcaption { top: 10px; left: 10px; font-size: 11px; }
   .phone-label { padding-bottom: 10px; }
   .scale { left: 13px; bottom: 17px; }
-  #evidence { margin: 24px 0 12px; align-items: flex-start; flex-direction: column; gap: 4px; }
+  #evidence { margin: 20px 0; }
 }
 @media(max-width: 375px) {
+  header { gap: 8px; }
+  .install { font-size: .93rem; }
   .controls { gap: 7px; }
   .timer, .pitch { font-size: .72rem; }
   h2 { font-size: 1rem; }

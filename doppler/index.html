@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Hear the two Livermore flyovers I used to estimate a phone’s location from engine pitch and public flight tracks.">
+  <meta name="description" content="Aircraft Doppler estimates where audio or video was recorded by matching the sound of passing planes to public flight tracks. Hear it in a Livermore field test.">
   <title>Aircraft Doppler — Khy Bolt</title>
   <link rel="canonical" href="https://khybolt.github.io/doppler/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/reference.css?v=3c0a95a69a355b7d">
-  <link rel="stylesheet" href="./showcase.css?v=2">
+  <link rel="stylesheet" href="./showcase.css?v=3">
   <script src="../assets/reference-theme.js?v=d18b26892c06b6e3"></script>
   <script src="./showcase.js?v=1" defer></script>
 </head>
@@ -17,7 +17,7 @@
   <a class="skip" href="#recordings">Skip to the recordings</a>
   <header>
     <a href="../" class="back"><span aria-hidden="true">←</span> Portfolio</a>
-    <a class="source" href="https://github.com/KhyBolt/aircraft-doppler">Source code</a>
+    <a class="install" href="https://github.com/KhyBolt/aircraft-doppler#install">Install the tool <span aria-hidden="true">↗</span></a>
     <button type="button" id="reference-theme" class="theme-switch" role="switch" aria-checked="false"
       aria-label="Light theme" title="Switch to light theme" hidden>
       <span class="theme-track" aria-hidden="true">
@@ -35,8 +35,8 @@
   </header>
   <main id="livermore">
     <div class="intro">
-      <h1>Finding a phone from two flyovers</h1>
-      <p>I matched the drop in engine pitch to public flight tracks, using recordings made 41 minutes apart. My estimate was <strong>8.3&nbsp;m</strong> from the phone’s reported position.</p>
+      <h1>Finding where a recording was made</h1>
+      <p>I built Aircraft Doppler to estimate where audio or video was recorded. It finds two flyovers in the background and matches the changing engine pitch to public flight tracks.</p>
     </div>
 
     <section id="search" aria-label="Livermore flight replay">
@@ -136,17 +136,14 @@
     </section>
     <p id="error" role="status" hidden></p>
 
-    <section id="evidence" aria-label="Results and software">
-      <p>This was my closest result. Using the same settings at two sites, I got estimates for <a href="https://github.com/KhyBolt/aircraft-doppler/blob/main/benchmarks/field-audit.md#which-phone-recordings-give-a-point">12 of 53 recording pairs</a>. The median error across those 12 was 105&nbsp;m.</p>
-      <a class="install" href="https://github.com/KhyBolt/aircraft-doppler#install">Install the tool</a>
-    </section>
+    <p id="evidence">I tested it on two clips from the same phone, recorded 41 minutes apart in Livermore. My closest estimate was <strong>8.3&nbsp;m</strong> from the phone’s reported position.</p>
     <details>
       <summary>How I estimated the location</summary>
       <div>
         <p>The bright line in each plot follows an engine tone. It sounds higher as the plane approaches and lower after it passes. That shift is the Doppler effect.</p>
-        <p>I gave the solver an approximate start time, a 10&nbsp;km search square and an estimated height. It downloaded 275 flight segments, tested possible phone positions and checked its predictions against parts of the recordings it had set aside. Both flights had to agree on one position and one clock offset.</p>
-        <p>The solver used the full recordings. I compared its estimate with the study’s reported phone position afterward. The two positions are 8.3&nbsp;m apart, and the accuracy of the reported position is unspecified.</p>
-        <p><a href="https://github.com/KhyBolt/aircraft-doppler#try-two-published-phone-recordings">Repeat this run</a> or see the <a href="may-17.html#livermore">earlier full-day search</a>.</p>
+        <p>I gave the tool an approximate start time, the gap between recordings, a search area 10&nbsp;km across and an estimated height. It downloaded 275 flight segments, tested possible phone positions and checked its predictions against parts of the recordings it had set aside. Both flights had to agree on one position and one clock offset.</p>
+        <p>I used the full recordings for the search and compared the result with the study’s phone position afterward. Across the phone estimates returned at two test sites with the default settings, the median error was <strong>105&nbsp;m</strong>.</p>
+        <p>To repeat this run, choose <strong>Try the example</strong> in the app. You can also explore my <a href="may-17.html#livermore">earlier full-day search</a>.</p>
       </div>
     </details>
   </main>
