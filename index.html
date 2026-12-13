@@ -25,10 +25,10 @@
   <link rel="stylesheet" href="./assets/home.css">
   <link rel="stylesheet" href="./assets/reference.css?v=3c0a95a69a355b7d">
   <script src="./assets/reference-theme.js?v=d18b26892c06b6e3"></script>
-  <link rel="stylesheet" href="./assets/public.css?v=nav-underline3">
+  <link rel="stylesheet" href="./assets/public.css?v=projects-link1">
   <link rel="stylesheet" href="./assets/ask.css?v=short-composer2">
   <script type="module" src="./assets/ask.mjs?v=worker12-guardrails1-format2-evidence2-transport5-livermore3"></script>
-  <script type="module" src="./assets/views.mjs?v=conversation1"></script>
+  <script type="module" src="./assets/views.mjs?v=projects-link1"></script>
   <script src="./assets/home.js?v=motion-hover3" defer></script>
   <script src="./assets/site-ocean/reference-ocean.js?v=motion1" defer></script>
   <link rel="stylesheet" href="./assets/about.css?v=5">
@@ -36,10 +36,6 @@
 </head>
 <body class="home reference public-portfolio">
   <a class="screen-reader skip-link" href="#projects" data-portfolio-link>Skip to projects</a>
-  <nav class="portfolio-nav" aria-label="Portfolio views">
-    <a href="#projects" data-portfolio-link>Projects <span aria-hidden="true">→</span></a>
-    <a href="#ask" data-portfolio-link><span aria-hidden="true">←</span> Ask</a>
-  </nav>
   <div class="field" aria-hidden="true">
     <canvas id="ocean-canvas"></canvas>
     <div class="field-fade"></div>
@@ -75,8 +71,14 @@
               </div>
             </section>
           </div>
+        <nav class="portfolio-nav" aria-label="Portfolio views">
+          <a href="#projects" data-portfolio-link>View projects <span aria-hidden="true">→</span></a>
+        </nav>
       </section>
       <section class="portfolio-view portfolio-projects" id="projects" aria-labelledby="projects-heading">
+        <nav class="portfolio-nav" aria-label="Portfolio views">
+          <a href="#ask" data-portfolio-link><span aria-hidden="true">←</span> Ask</a>
+        </nav>
         <header class="masthead">
           <p class="portfolio-name">Khy Bolt</p>
           <h2 class="portfolio-headline" id="projects-heading" tabindex="-1">Projects</h2>
