@@ -1,0 +1,144 @@
+/* Keep both media elements mounted when switching to a full-window map. */
+#expand, #home-view {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+#expand {
+  margin-right: -6px;
+  margin-left: .45em;
+  padding-inline: 6px;
+  display: flex;
+  gap: .6em;
+  width: auto;
+  font: 510 1.13em Geist, sans-serif;
+  letter-spacing: -.02em;
+  text-shadow: inherit;
+  color: var(--ink);
+}
+#expand:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.expanded #expand { width: 44px; display: grid; margin-right: -9px; }
+.expanded #expand span { display: none; }
+#expand:hover .icon { transform: scale(1.12); }
+#expand .close, .expanded #expand .open { display: none; }
+.expanded #expand .close { display: block; }
+#relief, .view-tools, .orbit-status { display: none; }
+html:has(.expanded) { overflow: hidden; }
+main:has(.expanded)::before { content: ""; display: block; height: var(--space); }
+.expanded {
+  --map-x: 50%;
+  --map-y: 55%;
+  --map-w: min(130vw, 185dvh);
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  height: 100dvh;
+  margin: 0;
+  background: var(--ground);
+  isolation: isolate;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.expanded .intro { display: none; }
+.expanded .stage {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 365px;
+  padding: 0;
+  display: block;
+}
+.expanded .scene {
+  position: absolute;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+.expanded .valley { mask-image: linear-gradient(0deg, transparent, black 14%, black 83%, transparent); }
+.expanded .surface::after {
+  background: linear-gradient(0deg, var(--ground), transparent 14%, transparent 79%, var(--ground));
+}
+.expanded .scene figcaption {
+  top: max(env(safe-area-inset-top), 12px);
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--size);
+  justify-content: start;
+  color: var(--ink);
+}
+.expanded #expand { margin-left: auto; }
+.expanded .orbit-status {
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2%;
+  font: 450 13px var(--mono);
+  color: var(--secondary);
+}
+.expanded .view-tools {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: calc((100% - var(--size)) / 2);
+  bottom: .5rem;
+  gap: 10px;
+  z-index: 2;
+  font: 470 13px var(--mono);
+  color: var(--ink);
+  text-shadow: 0 1px 4px var(--ground);
+}
+.view-tools button {
+  height: 44px;
+  background: color-mix(in srgb, var(--ground) 87%, transparent);
+}
+#home-view { border-radius: 50%; }
+#overhead { padding: 0 .85em; border: 1px solid var(--rule); border-radius: 4px; }
+#overhead:hover, #overhead:focus-visible { border-color: var(--secondary); }
+.view-tools span { font-size: 12px; padding-left: 4px; }
+.expanded.orbit .valley { visibility: hidden; }
+.expanded.orbit #relief {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#relief:active { cursor: grabbing; }
+#relief:focus-visible { outline-offset: -3px; }
+.expanded .deck { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.expanded .guide { min-height: 50px; }
+@media (max-width: 875px) {
+  .expanded .stage { min-height: 310px; }
+  .expanded .scene figcaption { top: max(env(safe-area-inset-top), 4px); }
+  .expanded .view-tools { font-size: 11px; gap: .6em; bottom: 5px; }
+  .view-tools span { font-size: 11px; }
+}
+@media (max-width: 719px) {
+  .expanded .tracks { gap: 14px; }
+  .expanded .guide { min-height: 60px; }
+  .expanded .spectrum { height: clamp(63px, 9.6dvh, 100px); }
+  .expanded .controls { margin-bottom: 6px; }
+  .expanded .pass-label time { display: none; }
+}
+@media (max-width: 570px) {
+  .scene figcaption { bottom: 0; font-size: clamp(10px, 2.9vw, 12px); gap: .7em; }
+  #expand { margin: 0; font-size: 12px; padding-right: 0; gap: .45em; }
+  .expanded .scene figcaption { font-size: 12px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .expanded .stage { min-height: 270px; }
+  .expanded .tracks { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .expanded .controls { gap: 7px; margin-bottom: 6px; }
+  .expanded .controls h2 { font-size: 16px; }
+  .expanded .pass-label time, .expanded .timer { display: none; }
+  .expanded .pitch { font-size: 15px; }
+  .expanded .spectrum { height: 62px; }
+}
