@@ -305,10 +305,15 @@ body:has(#ask[data-conversation]:not([hidden], [inert])) .portfolio-shell { padd
   min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior-block: contain;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--glass-ink) 32%, transparent) transparent;
   padding: .65rem .5rem;
 }
-.ask-transcript::-webkit-scrollbar { display: none; }
+.ask-transcript::-webkit-scrollbar { width: 5px; }
+.ask-transcript::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--glass-ink) 32%, transparent);
+  border-radius: 3px;
+}
 .ask-transcript:focus-visible {
   outline: 2px solid var(--glass-keyboard);
   outline-offset: -2px;

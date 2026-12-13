@@ -102,8 +102,12 @@ function nearEnd() {
   return transcript.scrollHeight - transcript.clientHeight - transcript.scrollTop <= 72;
 }
 
-function followEnd() {
-  transcript.scrollTop = transcript.scrollHeight;
+function showLatestTurn() {
+  const latest = log.lastElementChild;
+  if (!latest) return;
+  // The browser clamps short replies to the end. For a long reply,
+  // stop at its first line instead of skipping to the last paragraph.
+  transcript.scrollTop = latest.getBoundingClientRect().top - log.getBoundingClientRect().top;
 }
 
 function updateViewport() {
@@ -111,7 +115,7 @@ function updateViewport() {
   const root = document.documentElement;
   root.style.setProperty("--ask-viewport-height", `${viewport?.height ?? window.innerHeight}px`);
   root.style.setProperty("--ask-viewport-top", `${viewport?.offsetTop ?? 0}px`);
-  if (following && !ask.hidden && !ask.inert) followEnd();
+  if (following && !ask.hidden && !ask.inert) showLatestTurn();
 }
 
 function startConversation() {
@@ -128,7 +132,7 @@ function startConversation() {
   window.visualViewport?.addEventListener("scroll", updateViewport, { passive: true });
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(() => {
-      if (following && !ask.hidden && !ask.inert) followEnd();
+      if (following && !ask.hidden && !ask.inert) showLatestTurn();
     });
     observer.observe(transcript);
   }
@@ -308,7 +312,7 @@ function appendTurn(author, text, { links = [], notice, delay = 0 } = {}) {
   if (links.length) appendAnswerLinks(turn, links);
   log.append(turn);
   following = follow;
-  if (follow) followEnd();
+  if (follow) showLatestTurn();
   animateTurn(turn, visitor, delay);
 }
 
