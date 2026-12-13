@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0f11">
+  <meta name="description" content="Earlier full-day replay of the May 17 phone recordings in Livermore.">
+  <title>Full-day Livermore replay | Khy Bolt</title>
+  <link rel="canonical" href="https://khybolt.github.io/doppler/may-17.html">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=geolocation1">
+  <link rel="stylesheet" href="../assets/reference.css?v=3c0a95a69a355b7d">
+  <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./livermore.css?v=layout1">
+  <script src="../assets/reference-theme.js?v=d18b26892c06b6e3"></script>
+  <script src="./assets/leaflet/leaflet.js" defer></script>
+  <script src="./livermore.js?v=livermore-full-day2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#livermore">Skip to the Livermore map</a>
+  <header class="top shell">
+    <a href="./" class="top-link"><span aria-hidden="true">←</span> Aircraft Doppler</a>
+    <button type="button" id="reference-theme" class="theme-switch" role="switch" aria-checked="false"
+      aria-label="Light theme" title="Switch to light theme" hidden>
+      <span class="theme-track" aria-hidden="true">
+        <span class="theme-knob">
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M19.5 15A8.3 8.3 0 0 1 9 4.5 8.3 8.3 0 1 0 19.5 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" focusable="false">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </span>
+    </button>
+  </header>
+  <main class="shell">
+    <div class="doppler-intro">
+      <h1>Full-day Livermore replay</h1>
+      <p class="doppler-lead">Can passing planes give away where a recording was made? I built a Python tool that estimates the location by matching the changing pitch of two clear flyovers in a single audio or video file to historical flight tracks.</p>
+      <div class="doppler-intro-links">
+        <a class="doppler-repo-link" href="https://github.com/KhyBolt/aircraft-doppler">Aircraft Doppler on GitHub <span aria-hidden="true">↗</span></a>
+        <p>Inspired by <a href="https://www.youtube.com/watch?v=UytYrhYLOKI">Colsto’s YouTube video</a>.</p>
+      </div>
+    </div>
+    <section id="livermore" class="livermore-section" aria-labelledby="livermore-title">
+      <div class="livermore-heading">
+        <h2 id="livermore-title">Example Case: Livermore</h2>
+        <p class="livermore-meta">California · <time datetime="2026-05-17">17 May 2026</time></p>
+      </div>
+      <p id="livermore-archive" class="livermore-example-copy">I used two phone recordings taken from the same spot in Livermore. I gave the tool the date, the general area and the 17-minute gap between recordings, then let it search a full day of flight tracks.</p>
+      <p class="livermore-example-copy">It ranked the correct aircraft pair <strong>first out of 12,215</strong> candidates. The best-fit location was about <strong>405 m</strong> from the recording location reported in the study.</p>
+      <figure id="search" class="livermore-figure" aria-labelledby="livermore-title">
+        <div class="livermore-tools" id="livermore-tools" role="group" aria-label="Map controls" hidden>
+          <button id="livermore-in" class="livermore-zoom" type="button" aria-label="Zoom in">+</button>
+          <button id="livermore-out" class="livermore-zoom" type="button" aria-label="Zoom out">−</button>
+          <button id="livermore-fit" type="button">Fit area</button>
+        </div>
+        <div class="livermore-surface">
+          <div class="livermore-map" id="livermore-map" data-replay="livermore-automatic-real-audio-map-v1.json" role="region" aria-label="Livermore terrain and search area" aria-describedby="livermore-help" tabindex="0" hidden></div>
+          <div class="livermore-fallback" id="livermore-fallback">
+            <p>Map unavailable. <a href="./assets/livermore/livermore-automatic-real-audio-map-v1.json">See the replay results</a>.</p>
+          </div>
+        </div>
+        <p class="sr-only" id="livermore-help">Drag to pan or pinch to zoom. With the map focused, use the mouse wheel, arrow keys and plus or minus.</p>
+        <figcaption class="livermore-caption">
+          <p class="livermore-status" id="livermore-status" role="status"></p>
+          <div class="livermore-legend">
+            <div class="livermore-map-keys">
+              <p class="livermore-key">10 × 10 km search area</p>
+              <ul class="livermore-study-legend" id="livermore-study-legend" aria-label="Flight paths and recording locations" hidden>
+                <li class="study-first-key">N9393T</li>
+                <li class="study-second-key">N86LP</li>
+                <li class="study-observer-key">Study-reported phone location</li>
+                <li class="study-estimate-key" id="livermore-candidate-key" hidden>Best fit</li>
+              </ul>
+            </div>
+            <div class="livermore-score-legend" id="livermore-score-legend" hidden>
+              <div class="livermore-scale-title"><strong>Closer fit</strong><span>Mean squared pitch error (Hz²)</span><strong>Weaker fit</strong></div>
+              <ol class="livermore-bands" id="livermore-bands" aria-label="Squared pitch error by colour"></ol>
+              <p id="livermore-scale-note"></p>
+              <p id="livermore-resolution" role="status"></p>
+            </div>
+          </div>
+          <p class="livermore-credit">Terrain: <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer">USGS National Geospatial Program</a>.</p>
+          <p class="livermore-credit livermore-data-credit">Contains information from <a href="https://www.adsb.lol/docs/open-data/historical">adsb.lol historical data</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL 1.0)</a>.</p>
+        </figcaption>
+      </figure>
+      <section class="livermore-audio" aria-labelledby="livermore-audio-title">
+        <h3 id="livermore-audio-title">Hear the flyovers</h3>
+        <div class="livermore-audio-grid">
+          <div class="livermore-audio-item">
+            <span>N9393T</span>
+            <audio aria-label="N9393T flyover recording" controls preload="none" src="./assets/livermore/N9393T.mp3"></audio>
+          </div>
+          <div class="livermore-audio-item">
+            <span>N86LP</span>
+            <audio aria-label="N86LP flyover recording" controls preload="none" src="./assets/livermore/N86LP.mp3"></audio>
+          </div>
+        </div>
+        <p class="livermore-credit">Audio and flight paths from <a href="https://arxiv.org/html/2611.12033v1">Praveen Pathak and colleagues’ study</a> (<a href="https://doi.org/10.5281/zenodo.24075029">source data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Audio converted to MP3.</p>
+      </section>
+      <nav id="evidence" class="livermore-links" aria-label="Project links">
+        <a href="https://github.com/KhyBolt/aircraft-doppler#analyze-a-recording">Run it on your own recordings</a>
+        <a href="./assets/livermore/livermore-automatic-real-audio-map-v1.json">Replay results (JSON)</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Khy Bolt</span><a href="../">Back to portfolio <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
